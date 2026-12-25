@@ -2,42 +2,209 @@
 
 # BlackIce NetScope 5.0.5
 
-Installation für Linux auf AMD64 mit systemweitem Docker Engine und Compose v2 mit --wait. Der Host benötigt Bash, Python 3, OpenSSL, curl, iproute2, flock und die üblichen GNU-Werkzeuge. Apache und MariaDB laufen im Image. Die Installation verwendet Host-Netzwerk für Apache und die App. Die Datenbank hat nur einen lokalen Unix-Socket.
+**Discover. Visualize. Monitor. Manage.**
 
-Starte den Installer der passenden Architektur mit sudo bash. Wähle eine private LAN-Adresse, wenn mehrere zur Auswahl stehen. Die Standardports sind 18443 für HTTPS und 18787 für das interne Backend auf Loopback. Beim ersten Start können LAN_IP, HTTPS_PORT, BACKEND_PORT und BLACKICE_DIR über die Umgebung gesetzt werden. Wähle ein neues Installationsverzeichnis. Bestehende Testinstallationen und Datenbanken werden nicht übernommen.
+[English](#english) | [Deutsch](#deutsch)
 
-Prüfe den ausgegebenen Fingerabdruck des selbst signierten Zertifikats. Bei der Ersteinrichtung brauchst du den angezeigten Code, ein Passwort mit mindestens zwölf Zeichen und eine Authenticator-App. Sichere recovery.key getrennt vom Server. Das Verzeichnis backups enthält verschlüsselte Sicherungen. Ein anderer Host benötigt seinen eigenen Schlüssel. Die Sicherung enthält keine privaten TLS-Schlüssel.
-
-## Verwaltung
-
-Im Installationsordner als root ausführen.
-
-- bash manager.sh status zeigt die Container.
-- bash manager.sh setup ersetzt bei noch offenem Setup den Einmalcode.
-- bash manager.sh stop beendet die Installation und behält die Daten.
-- bash manager.sh start startet die Basisdienste erneut.
-- Router verwalten verbindet die eigene FRITZ!Box über TR-064 mit HTTPS. Fingerabdruck unabhängig prüfen. Der Autostart speichert Profil und Schlüssel im selben geschützten Datenverzeichnis außerhalb des Backups. Zum Entfernen „Trennen und löschen“ wählen.
-- bash manager.sh vpn aktiviert den optionalen VPN-Dienst mit NET_ADMIN in einem eigenen Docker-Netz. OpenVPN setzt /dev/net/tun voraus. Der Dienst ist für den Abruf von Standortinventar vorgesehen. Er ändert keine Hostrouten. Mit bash manager.sh vpn-stop beenden.
-
-Weitere Standorte kannst du in der Oberfläche anlegen. Ein Standort ist ein Inventarfilter. Eine eingetragene Netzadresse allein stellt keine Verbindung her.
-
-Das Image enthält das kompilierte Backend. Browserdateien und Hilfsskripte bleiben lesbar. Keine allgemeine Freigabe für Internetzugriff. Vor Veröffentlichung das Image und alle mitgelieferten Lizenzen prüfen.
-
-© Malte Speck
+![Version](https://img.shields.io/badge/version-5.0.5-blue)
+![Architecture](https://img.shields.io/badge/architecture-AMD64-blue)
+![Platform](https://img.shields.io/badge/platform-Linux-orange)
+![Docker](https://img.shields.io/badge/Docker-supported-blue)
 
 ## English
 
-Install the matching Linux AMD64 release with sudo bash on a machine with Docker Engine and Compose v2. The installer uses a private LAN address. HTTPS_PORT defaults to 18443 and BACKEND_PORT to 18787. Use a fresh BLACKICE_DIR. Check the printed certificate fingerprint before entering the setup code. Choose English at sign-in or in the sidebar. Use a password of at least 12 characters and an authenticator app. Keep recovery.key safe and separate.
+BlackIce NetScope is a self-hosted network discovery,
+visualization, monitoring and management platform.
 
-From the installation directory use sudo bash manager.sh with status, stop, start or setup. The Manage router dialog reads the FRITZ!Box home network and associated Wi-Fi clients via TR-064. Verify the router fingerprint independently. Use Manage router in the app. Automatic reconnect stores the encrypted profile and key together on the host outside the backup. The optional vpn service retrieves an existing HTTPS site inventory in an isolated network. Additional sites are inventory filters. This release does not provide active remote network scans. Access should stay on trusted networks.
+### Features
 
-© 2026 Malte Speck
+- Automatic network and device discovery
+- Interactive network topology
+- Centralized device inventory
+- MAC address and manufacturer identification
+- Network and port scanning
+- FRITZ!Box integration via TR-064
+- Wi-Fi and mesh information
+- Optional VPN integration
+- Network diagnostics and connection analysis
+- Customizable monitoring dashboards
+- Multiple site inventories
+- HTTPS and two-factor authentication
+- Encrypted backups
+- English and German interface
+- Responsive dark and light themes
 
-## Downloads
+### Downloads
 
-- [Docker and Native Linux](https://github.com/JeromeX/BlackIce-NetScope/releases/latest)
-- [Docker Hub](https://hub.docker.com/r/meerheimatliebe/blackice-netscope)
+[Download version 5.0.5](https://github.com/JeromeX/BlackIce-NetScope/releases/latest)
 
-Version: 5.0.5 — AMD64
+### Docker installation
 
-Docker Scout: 0 critical / 0 high vulnerabilities at release.
+Requires Linux AMD64, Docker Engine, Compose v2,
+Bash, Python 3, OpenSSL, curl, iproute2 and flock.
+
+    unzip BlackIce-NetScope-5.0.5-Docker.zip
+    sha256sum -c BlackIce-NetScope-5.0.5-amd64.run.sha256
+    sudo bash BlackIce-NetScope-5.0.5-amd64.run
+
+Default HTTPS port: 18443.
+Internal loopback backend port: 18787.
+
+Optional environment settings:
+LAN_IP, HTTPS_PORT, BACKEND_PORT and BLACKICE_DIR.
+
+Apache and MariaDB are included.
+MariaDB uses a local Unix socket.
+
+### Native Linux installation
+
+    unzip BlackIce-NetScope-5.0.5-Native.zip
+    sudo bash native/install.sh
+
+No Docker required. Uses SQLite and systemd.
+The native runtime passed verification and HTTPS smoke tests.
+Full system installation has not yet been validated.
+
+### Docker Hub
+
+    docker pull meerheimatliebe/blackice-netscope:5.0.5
+    docker pull meerheimatliebe/blackice-netscope:latest
+
+[Official Docker Hub repository](https://hub.docker.com/r/meerheimatliebe/blackice-netscope)
+
+Use the official installer for complete deployment.
+
+### Docker management
+
+Run from the installation directory:
+
+    sudo bash manager.sh status
+    sudo bash manager.sh start
+    sudo bash manager.sh stop
+    sudo bash manager.sh setup
+    sudo bash manager.sh vpn
+    sudo bash manager.sh vpn-stop
+
+### Security
+
+- Ubuntu 24.04 LTS container base
+- Docker Scout: zero critical and high findings at release
+- Verify TLS and router certificate fingerprints
+- Minimum password length: 12 characters
+- Authenticator application required for initial setup
+- Store recovery.key separately from the server
+- Encrypted backups exclude private TLS keys
+- Router reconnect credentials remain on the protected host
+- VPN service operates in an isolated Docker network
+- OpenVPN requires /dev/net/tun
+- Additional sites are inventory filters, not active remote scans
+- Restrict access to trusted networks
+- Scan authorized networks only
+
+### Compatibility
+
+Linux AMD64. Fresh installations only.
+ARM64 is not included in this release.
+
+---
+
+## Deutsch
+
+BlackIce NetScope ist eine selbst gehostete Plattform
+zur Netzwerkerkennung, Visualisierung, Überwachung
+und Verwaltung.
+
+### Funktionen
+
+- Automatische Netzwerk- und Geräteerkennung
+- Interaktive Netzwerktopologie
+- Zentrale Geräteverwaltung
+- MAC-Adressen und Herstellererkennung
+- Netzwerk- und Portscans
+- FRITZ!Box-Integration über TR-064
+- WLAN- und Mesh-Informationen
+- Optionale VPN-Integration
+- Netzwerkdiagnose und Verbindungsanalyse
+- Anpassbare Monitoring-Dashboards
+- Inventarisierung mehrerer Standorte
+- HTTPS und Zwei-Faktor-Authentifizierung
+- Verschlüsselte Datensicherungen
+- Deutsche und englische Benutzeroberfläche
+- Responsive Oberfläche mit hellem und dunklem Design
+
+### Downloads
+
+[Version 5.0.5 herunterladen](https://github.com/JeromeX/BlackIce-NetScope/releases/latest)
+
+### Docker-Installation
+
+Voraussetzungen: Linux AMD64, Docker Engine,
+Compose v2, Bash, Python 3, OpenSSL, curl,
+iproute2 und flock.
+
+    unzip BlackIce-NetScope-5.0.5-Docker.zip
+    sha256sum -c BlackIce-NetScope-5.0.5-amd64.run.sha256
+    sudo bash BlackIce-NetScope-5.0.5-amd64.run
+
+Standard-HTTPS-Port: 18443.
+Interner Backend-Port auf Loopback: 18787.
+
+Optionale Umgebungsvariablen:
+LAN_IP, HTTPS_PORT, BACKEND_PORT und BLACKICE_DIR.
+
+Apache und MariaDB sind integriert.
+MariaDB verwendet einen lokalen Unix-Socket.
+
+### Native Linux-Installation
+
+    unzip BlackIce-NetScope-5.0.5-Native.zip
+    sudo bash native/install.sh
+
+Kein Docker erforderlich. Verwendet SQLite und systemd.
+Laufzeitprüfung und HTTPS-Funktionstest waren erfolgreich.
+Die vollständige Systeminstallation wurde noch nicht getestet.
+
+### Docker Hub
+
+    docker pull meerheimatliebe/blackice-netscope:5.0.5
+    docker pull meerheimatliebe/blackice-netscope:latest
+
+[Offizielles DockerHub-Repository](https://hub.docker.com/r/meerheimatliebe/blackice-netscope)
+
+Für die vollständige Einrichtung den Installer verwenden.
+
+### Docker-Verwaltung
+
+Im Installationsverzeichnis ausführen:
+
+    sudo bash manager.sh status
+    sudo bash manager.sh start
+    sudo bash manager.sh stop
+    sudo bash manager.sh setup
+    sudo bash manager.sh vpn
+    sudo bash manager.sh vpn-stop
+
+### Sicherheit
+
+- Ubuntu 24.04 LTS als Containerbasis
+- Docker Scout: keine kritischen oder hohen Befunde bei Veröffentlichung
+- TLS- und Router-Zertifikatsfingerabdrücke überprüfen
+- Mindestens zwölf Zeichen Passwortlänge
+- Authenticator-App für die Ersteinrichtung erforderlich
+- recovery.key getrennt vom Server aufbewahren
+- Verschlüsselte Backups ohne private TLS-Schlüssel
+- Router-Verbindungsdaten verbleiben auf dem geschützten Host
+- VPN-Dienst in einem isolierten Docker-Netzwerk
+- OpenVPN benötigt /dev/net/tun
+- Weitere Standorte sind Inventarfilter, keine aktiven Fernscans
+- Zugriff auf vertrauenswürdige Netzwerke beschränken
+- Ausschließlich autorisierte Netzwerke scannen
+
+### Kompatibilität
+
+Linux AMD64. Ausschließlich Neuinstallationen.
+ARM64 ist in dieser Veröffentlichung nicht enthalten.
+
+---
+
+Copyright © 2026 Malte Speck. All rights reserved.
