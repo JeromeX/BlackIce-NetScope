@@ -190,3 +190,15 @@ ARM64 ist in dieser Veröffentlichung nicht enthalten.
 ---
 
 Copyright © 2026 Malte Speck. All rights reserved.
+
+---
+
+## Project information
+
+[License](LICENSE) · [Security](SECURITY.md) ·
+[Changelog](CHANGELOG.md) · [Support](SUPPORT.md) ·
+[Third-party notices](THIRD-PARTY-NOTICES.md)
+
+**Closed Source · Proprietary Software**
+
+Copyright © 2026 Malte Speck. All rights reserved.
