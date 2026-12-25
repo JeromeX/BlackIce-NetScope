@@ -1,12 +1,12 @@
 ![BlackIce NetScope](logo.svg)
 
-# BlackIce NetScope 5.0.5
+# BlackIce NetScope 5.0.6
 
 **Discover. Visualize. Monitor. Manage.**
 
 [English](#english) | [Deutsch](#deutsch)
 
-![Version](https://img.shields.io/badge/version-5.0.5-blue)
+![Version](https://img.shields.io/badge/version-5.0.6-blue)
 ![Architecture](https://img.shields.io/badge/architecture-AMD64-blue)
 ![Platform](https://img.shields.io/badge/platform-Linux-orange)
 ![Docker](https://img.shields.io/badge/Docker-supported-blue)
@@ -36,16 +36,16 @@ visualization, monitoring and management platform.
 
 ### Downloads
 
-[Download version 5.0.5](https://github.com/JeromeX/BlackIce-NetScope/releases/latest)
+[Download version 5.0.6](https://github.com/JeromeX/BlackIce-NetScope/releases/latest)
 
 ### Docker installation
 
 Requires Linux AMD64, Docker Engine, Compose v2,
 Bash, Python 3, OpenSSL, curl, iproute2 and flock.
 
-    unzip BlackIce-NetScope-5.0.5-Docker.zip
-    sha256sum -c BlackIce-NetScope-5.0.5-amd64.run.sha256
-    sudo bash BlackIce-NetScope-5.0.5-amd64.run
+    unzip BlackIce-NetScope-5.0.6-Docker-amd64.zip
+    sha256sum -c BlackIce-NetScope-5.0.6-amd64.run.sha256
+    sudo bash BlackIce-NetScope-5.0.6-amd64.run
 
 Default HTTPS port: 18443.
 Internal loopback backend port: 18787.
@@ -58,7 +58,7 @@ MariaDB uses a local Unix socket.
 
 ### Docker Hub
 
-    docker pull meerheimatliebe/blackice-netscope:5.0.5
+    docker pull meerheimatliebe/blackice-netscope:5.0.6
     docker pull meerheimatliebe/blackice-netscope:latest
 
 [Official Docker Hub repository](https://hub.docker.com/r/meerheimatliebe/blackice-netscope)
@@ -125,7 +125,7 @@ und Verwaltung.
 
 ### Downloads
 
-[Version 5.0.5 herunterladen](https://github.com/JeromeX/BlackIce-NetScope/releases/latest)
+[Version 5.0.6 herunterladen](https://github.com/JeromeX/BlackIce-NetScope/releases/latest)
 
 ### Docker-Installation
 
@@ -133,9 +133,9 @@ Voraussetzungen: Linux AMD64, Docker Engine,
 Compose v2, Bash, Python 3, OpenSSL, curl,
 iproute2 und flock.
 
-    unzip BlackIce-NetScope-5.0.5-Docker.zip
-    sha256sum -c BlackIce-NetScope-5.0.5-amd64.run.sha256
-    sudo bash BlackIce-NetScope-5.0.5-amd64.run
+    unzip BlackIce-NetScope-5.0.6-Docker-amd64.zip
+    sha256sum -c BlackIce-NetScope-5.0.6-amd64.run.sha256
+    sudo bash BlackIce-NetScope-5.0.6-amd64.run
 
 Standard-HTTPS-Port: 18443.
 Interner Backend-Port auf Loopback: 18787.
@@ -148,7 +148,7 @@ MariaDB verwendet einen lokalen Unix-Socket.
 
 ### Docker Hub
 
-    docker pull meerheimatliebe/blackice-netscope:5.0.5
+    docker pull meerheimatliebe/blackice-netscope:5.0.6
     docker pull meerheimatliebe/blackice-netscope:latest
 
 [Offizielles DockerHub-Repository](https://hub.docker.com/r/meerheimatliebe/blackice-netscope)
