@@ -56,15 +56,6 @@ LAN_IP, HTTPS_PORT, BACKEND_PORT and BLACKICE_DIR.
 Apache and MariaDB are included.
 MariaDB uses a local Unix socket.
 
-### Native Linux installation
-
-    unzip BlackIce-NetScope-5.0.5-Native.zip
-    sudo bash native/install.sh
-
-No Docker required. Uses SQLite and systemd.
-The native runtime passed verification and HTTPS smoke tests.
-Full system installation has not yet been validated.
-
 ### Docker Hub
 
     docker pull meerheimatliebe/blackice-netscope:5.0.5
@@ -154,15 +145,6 @@ LAN_IP, HTTPS_PORT, BACKEND_PORT und BLACKICE_DIR.
 
 Apache und MariaDB sind integriert.
 MariaDB verwendet einen lokalen Unix-Socket.
-
-### Native Linux-Installation
-
-    unzip BlackIce-NetScope-5.0.5-Native.zip
-    sudo bash native/install.sh
-
-Kein Docker erforderlich. Verwendet SQLite und systemd.
-Laufzeitprüfung und HTTPS-Funktionstest waren erfolgreich.
-Die vollständige Systeminstallation wurde noch nicht getestet.
 
 ### Docker Hub
 
