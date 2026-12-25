@@ -1,0 +1,14 @@
+BlackIce NetScope – Proprietary Software License
+Copyright (c) 2026 Malte Speck. All rights reserved.
+
+Permission is granted to install and use the software free of charge
+for private and commercial purposes.
+
+The proprietary source code is not publicly available.
+Modification, redistribution and sublicensing of proprietary components
+require prior written permission, except where applicable law permits.
+
+Third-party components remain subject to their respective licenses.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+TO THE EXTENT PERMITTED BY APPLICABLE LAW.
