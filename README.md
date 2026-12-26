@@ -20,20 +20,21 @@ Copyright © 2026 Malte Speck (JeromeX)
 
 ![BlackIce NetScope](logo.svg)
 
-# BlackIce NetScope 6.0.0
+# BlackIce NetScope 7.0.1
 
 **Discover. Visualize. Monitor. Manage.**
 
 [English](#english) | [Deutsch](#deutsch)
 
-![Version](https://img.shields.io/badge/version-6.0.0-blue)
+![Version](https://img.shields.io/badge/version-7.0.1-blue)
 ![Architecture](https://img.shields.io/badge/architecture-AMD64-blue)
 ![Platform](https://img.shields.io/badge/platform-Linux-orange)
 ![Docker](https://img.shields.io/badge/Docker-supported-blue)
+![Docker Scout](https://img.shields.io/badge/Scout-0_Critical_%7C_0_High-green)
 
 ## Screenshots / Bildschirmfotos · 7.0.1
 
-Anonymized interface preview / Anonymisierte Oberflächenvorschau.
+Anonymized screenshots of version 7.0.1 / Anonymisierte Screenshots der Version 7.0.1.
 
 [![Network overview](screenshots/7.0.1/overview.webp)](screenshots/7.0.1/overview.webp)
 
@@ -51,7 +52,10 @@ visualization, monitoring and management platform.
 ### Features
 
 - Automatic network and device discovery
-- Interactive network topology
+- Interactive full-workspace network topology
+- Compact, customizable dashboard and responsive navigation
+- Sortable, filterable and pageable device inventory
+- Scan comparison and confirmed inventory reset
 - Centralized device inventory
 - MAC address and manufacturer identification
 - Network and port scanning
@@ -68,16 +72,19 @@ visualization, monitoring and management platform.
 
 ### Downloads
 
-[Download version 6.0.0](https://github.com/JeromeX/BlackIce-NetScope/releases/latest)
+[Docker installer (AMD64)](https://github.com/JeromeX/BlackIce-NetScope/releases/download/v7.0.1/BlackIce-NetScope-7.0.1-Docker-amd64.zip) · [SHA256SUMS](https://github.com/JeromeX/BlackIce-NetScope/releases/download/v7.0.1/SHA256SUMS)
+
+Public distribution: Docker only. Free for private, non-commercial use.
 
 ### Docker installation
 
 Requires Linux AMD64, Docker Engine, Compose v2,
 Bash, Python 3, OpenSSL, curl, iproute2 and flock.
 
-    unzip BlackIce-NetScope-6.0.0-Docker-amd64.zip
-    sha256sum -c BlackIce-NetScope-6.0.0-amd64.run.sha256
-    sudo bash BlackIce-NetScope-6.0.0-amd64.run
+    sha256sum -c SHA256SUMS
+    unzip BlackIce-NetScope-7.0.1-Docker-amd64.zip
+    sha256sum -c BlackIce-NetScope-7.0.1-amd64.run.sha256
+    sudo bash BlackIce-NetScope-7.0.1-amd64.run
 
 Default HTTPS port: 18443.
 Internal loopback backend port: 18787.
@@ -90,7 +97,8 @@ MariaDB uses a local Unix socket.
 
 ### Docker Hub
 
-    docker pull meerheimatliebe/blackice-netscope:6.0.0
+    docker pull meerheimatliebe/blackice-netscope:7.0.1-amd64
+    docker pull meerheimatliebe/blackice-netscope:7.0.1
     docker pull meerheimatliebe/blackice-netscope:latest
 
 [Official Docker Hub repository](https://hub.docker.com/r/meerheimatliebe/blackice-netscope)
@@ -111,7 +119,7 @@ Run from the installation directory:
 ### Security
 
 - Ubuntu 24.04 LTS container base
-- Docker Scout: zero critical and high findings at release
+- Docker Scout: zero critical and high findings in the 7.0.1 AMD64 build
 - Verify TLS and router certificate fingerprints
 - Minimum password length: 12 characters
 - Authenticator application required for initial setup
@@ -140,7 +148,10 @@ und Verwaltung.
 ### Funktionen
 
 - Automatische Netzwerk- und Geräteerkennung
-- Interaktive Netzwerktopologie
+- Interaktive Netzwerktopologie im gesamten Arbeitsbereich
+- Kompaktes, anpassbares Dashboard und responsive Navigation
+- Sortierbare, filterbare Geräteübersicht mit Seitenwahl
+- Scanvergleich und bestätigtes Zurücksetzen des Inventars
 - Zentrale Geräteverwaltung
 - MAC-Adressen und Herstellererkennung
 - Netzwerk- und Portscans
@@ -157,7 +168,9 @@ und Verwaltung.
 
 ### Downloads
 
-[Version 6.0.0 herunterladen](https://github.com/JeromeX/BlackIce-NetScope/releases/latest)
+[Docker-Installer (AMD64)](https://github.com/JeromeX/BlackIce-NetScope/releases/download/v7.0.1/BlackIce-NetScope-7.0.1-Docker-amd64.zip) · [SHA256SUMS](https://github.com/JeromeX/BlackIce-NetScope/releases/download/v7.0.1/SHA256SUMS)
+
+Öffentliche Distribution ausschließlich als Docker-Paket. Kostenlose, nicht kommerzielle Privatnutzung.
 
 ### Docker-Installation
 
@@ -165,9 +178,10 @@ Voraussetzungen: Linux AMD64, Docker Engine,
 Compose v2, Bash, Python 3, OpenSSL, curl,
 iproute2 und flock.
 
-    unzip BlackIce-NetScope-6.0.0-Docker-amd64.zip
-    sha256sum -c BlackIce-NetScope-6.0.0-amd64.run.sha256
-    sudo bash BlackIce-NetScope-6.0.0-amd64.run
+    sha256sum -c SHA256SUMS
+    unzip BlackIce-NetScope-7.0.1-Docker-amd64.zip
+    sha256sum -c BlackIce-NetScope-7.0.1-amd64.run.sha256
+    sudo bash BlackIce-NetScope-7.0.1-amd64.run
 
 Standard-HTTPS-Port: 18443.
 Interner Backend-Port auf Loopback: 18787.
@@ -180,7 +194,8 @@ MariaDB verwendet einen lokalen Unix-Socket.
 
 ### Docker Hub
 
-    docker pull meerheimatliebe/blackice-netscope:6.0.0
+    docker pull meerheimatliebe/blackice-netscope:7.0.1-amd64
+    docker pull meerheimatliebe/blackice-netscope:7.0.1
     docker pull meerheimatliebe/blackice-netscope:latest
 
 [Offizielles DockerHub-Repository](https://hub.docker.com/r/meerheimatliebe/blackice-netscope)
@@ -201,7 +216,7 @@ Im Installationsverzeichnis ausführen:
 ### Sicherheit
 
 - Ubuntu 24.04 LTS als Containerbasis
-- Docker Scout: keine kritischen oder hohen Befunde bei Veröffentlichung
+- Docker Scout: keine kritischen oder hohen Befunde beim 7.0.1-AMD64-Build
 - TLS- und Router-Zertifikatsfingerabdrücke überprüfen
 - Mindestens zwölf Zeichen Passwortlänge
 - Authenticator-App für die Ersteinrichtung erforderlich
