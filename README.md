@@ -31,6 +31,18 @@ Copyright © 2026 Malte Speck (JeromeX)
 ![Platform](https://img.shields.io/badge/platform-Linux-orange)
 ![Docker](https://img.shields.io/badge/Docker-supported-blue)
 
+## Screenshots / Bildschirmfotos · 7.0.1
+
+Anonymized interface preview / Anonymisierte Oberflächenvorschau.
+
+[![Network overview](screenshots/7.0.1/overview.webp)](screenshots/7.0.1/overview.webp)
+
+| Network topology | Diagnostics |
+| --- | --- |
+| [![Connections](screenshots/7.0.1/connections.webp)](screenshots/7.0.1/connections.webp) | [![Diagnostics](screenshots/7.0.1/diagnostics.webp)](screenshots/7.0.1/diagnostics.webp) |
+
+[View all eight screenshots / Alle acht Bildschirmfotos ansehen](screenshots/README.md)
+
 ## English
 
 BlackIce NetScope is a self-hosted network discovery,
