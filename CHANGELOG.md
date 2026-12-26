@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.0.0
+
+- Responsive dashboard and mobile interface
+- Customizable dashboard and network topology
+- Improved DNS and router hostname resolution
+- WLAN monitoring improvements
+- Docker AMD64
+
 ## 5.0.6
 - Removed obsolete database migration functionality
 - Simplified initial account setup
